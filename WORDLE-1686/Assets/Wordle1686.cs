@@ -90,13 +90,13 @@ public class Wordle1686 : MonoBehaviour {
                   WordText2[5*Stage + SubStr.Length].text = " ";
                }
             } else if (Pressed == '1') {
-               Debug.LogFormat("[Wordle 1686 #{0}] For Stage {1} submitted: {2}", ModuleId, Stage + 1, SubStr);
+               Debug.LogFormat("[Wordle1686 #{0}] For Stage {1} submitted: {2}", ModuleId, Stage + 1, SubStr);
                if (SubStr.Length == 5 && Guesses.Any(SubStr.Contains)) {
                   Wordleify();
                   StartCoroutine(Submit());
                } else {
                    Audio.PlaySoundAtTransform("TORMENT", Keyboard[27].transform);
-                  Debug.LogFormat("[Wordle 1686 #{0}] Invalid word!", ModuleId);
+                  Debug.LogFormat("[Wordle1686 #{0}] Invalid word!", ModuleId);
                   StartCoroutine(BadEntPress());
                }
             } else {
@@ -121,7 +121,7 @@ public class Wordle1686 : MonoBehaviour {
       //startPosition = Things[5*Stage + j].transform.localPosition;
       Things[5*Stage + j].GetComponent<MeshRenderer> ().material = WordleColours[4];
       }
-
+      
    }
 
    void Wordleify() { // TO DO: PRECISELY FIGURE OUT HOW TO REPLICATE THE WORDLE PATTERN MAKER, DONE
@@ -152,7 +152,7 @@ public class Wordle1686 : MonoBehaviour {
    }
    IEnumerator Submit() { // SHOULD BE EASY TO IMPLEMENT, DONT FORGET TO IMPLEMENT STAGES
    AllowType = false;
-       Debug.LogFormat("[Wordle 1686 #{0}] Expected Pattern: {1} Given Pattern: {2}", ModuleId, DebugStages[Stage], DebugTxt);
+       Debug.LogFormat("[Wordle1686 #{0}] Expected Pattern: {1} Given Pattern: {2}", ModuleId, DebugStages[Stage], DebugTxt);
        for (int i = 0; i < 5; i++) {
          Things[5*Stage + i].GetComponent<Animation> ().Play ();
          if (Green[i]) {
@@ -166,10 +166,10 @@ public class Wordle1686 : MonoBehaviour {
       }
       yield return new WaitForSeconds((float)0.8);
       if (CheckBoolArr(Green, GreenStages) && CheckBoolArr(Yellow, YellowStages)) {
-         Debug.LogFormat("[Wordle 1686 #{0}] Success! Stage {1} complete!", ModuleId, Stage + 1);
+         Debug.LogFormat("[Wordle1686 #{0}] Success! Stage {1} complete!", ModuleId, Stage + 1);
          ColourLetters();
          if (Stage == 4) {
-            Debug.LogFormat("[Wordle 1686 #{0}] Solve!", ModuleId);
+            Debug.LogFormat("[Wordle1686 #{0}] Solve!", ModuleId);
             ModuleSolved = true;
             Audio.PlaySoundAtTransform("FREEME", Keyboard[27].transform);
             Solve();
@@ -180,7 +180,7 @@ public class Wordle1686 : MonoBehaviour {
             DebugTxt="";
          }
       } else {
-         Debug.LogFormat("[Wordle 1686 #{0}] Incorrect!", ModuleId);
+         Debug.LogFormat("[Wordle1686 #{0}] Incorrect!", ModuleId);
          Audio.PlaySoundAtTransform("AAAAAAA", Keyboard[27].transform);
          DebugTxt="";
          Strike();
@@ -235,7 +235,7 @@ public class Wordle1686 : MonoBehaviour {
 
    void Start () { //Shit that you calculate, usually a majority if not all of the module
       DisplayText[0].text = Answers[Rnd.Range(0, Answers.Length)];
-      Debug.LogFormat("[Wordle 1686 #{0}] The displayed text is {1}", ModuleId, DisplayText[0].text);
+      Debug.LogFormat("[Wordle1686 #{0}] The displayed text is {1}", ModuleId, DisplayText[0].text);
    }
 
    void Update () { //Shit that happens at any point after initialization
